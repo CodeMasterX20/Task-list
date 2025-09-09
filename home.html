@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+</head>
+<body style="background-color: gray;">
+
+    <span style="background-color: gray; color: white; font-weight:bold;">My To do list web</span>
+    <br><br>
+
+    <label for="task">Enter a task:</label>
+    <input type="text" id="task" name="task" placeholder="Type here..." style="background-color: lightgray; color: black; border: 2px solid white; padding: 5px;">
+    <button onclick="add()">Add task</button>
+
+    <ul id="taskList" style="color: white;"></ul>
+
+    <script>
+        function add() {
+            let tv = document.getElementById("task").value; 
+            if(tv.trim() === "") return;
+
+            let newLabel = document.createElement("label");
+            newLabel.textContent = tv;
+
+            let li = document.createElement("li"); 
+            li.appendChild(newLabel);
+
+            document.getElementById("tasklist").appendChild(li);
+
+            document.getElementById("task").value = "";
+
+            li.addEventListener("click" function() {
+                newLabel.textContent = tv + " Done!"
+            });
+        }
+    </script>
+</body>
+</html>
